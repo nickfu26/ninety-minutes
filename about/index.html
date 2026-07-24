@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Ninety Minutes</title>
+<meta name="description" content="Who built Ninety Minutes and why: a football-forecast project with one rule — predict before the tournament, evaluate after." />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="container method">
+
+  <a class="back-link" href="../">← Back to the 2026 forecast</a>
+
+  <div class="masthead">
+    <div class="brand">
+      <div class="brand-mark">Ninety <em>Minutes</em></div>
+      <div class="brand-tag">Tournament forecasts, evaluated</div>
+    </div>
+    <div class="brand-roadmap">
+      <strong>2026 WORLD CUP</strong>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Copa América ’27</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Euro ’28</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">AFCON ’27</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow">About Ninety Minutes</div>
+    <h1>Football forecasts, <em>evaluated</em></h1>
+    <p class="subtitle">A small analytics project with a rule: predict before the tournament, evaluate after. One tournament shipped, four planned.</p>
+  </header>
+
+  <article>
+
+    <section class="block">
+      <div class="sec-kicker">Why this exists</div>
+      <h2>Why this exists</h2>
+      <p>Every four years, the football press ships waves of pre-tournament World Cup predictions. Almost none come back afterward to check their work. Plenty of models favored Brazil going into 2018 and 2022; both times the trophy went elsewhere — France, then Argentina — and few of those forecasts were ever revisited with an honest accuracy audit.</p>
+      <p>This project is the audit. We built a classification model, locked its predictions before the 2026 World Cup, evaluated them after — and shipped the whole thing as a public site so the analysis is checkable rather than assumed. The model called both finalists at the top of its distribution. It also missed 24 draws it should have flagged. Both facts are here.</p>
+    </section>
+
+    <section class="block">
+      <div class="sec-kicker">Under the hood</div>
+      <h2>What's under the hood</h2>
+      <p>The model is Logistic Regression trained on ~32,000 international matches from 1990 through June 2026, on nine engineered features. Elo rating differential dominates its decisions — on its own it recovers nearly the full model's accuracy. The bracket is Monte-Carlo simulated 3,000 times to turn per-match probabilities into championship odds.</p>
+      <p>The full method is on the <a class="inline" href="../methodology/">Methodology page</a>. The training notebook lives in the <a class="inline" href="https://github.com/nickfu26/ninety-minutes">repo</a>, rendered by GitHub. The academic writeup is available on request. The site itself is one static HTML page and a single JSON file — no backend, no framework, no analytics, no cookies.</p>
+    </section>
+
+    <section class="block">
+      <div class="sec-kicker">The team</div>
+      <h2>Who built it</h2>
+      <p>Built by four students for BMSO603 — Data Mining &amp; Predictive Analytics. This was the term project. It shipped as a public site because a portfolio artifact that lives past the course is worth more than one that lives in a Drive folder.</p>
+      <div class="team-grid">
+        <div class="member">
+          <div class="mn">Kevin Canales Cruz</div>
+          <div class="mr">Data &amp; EDA</div>
+          <div class="mg"><span class="none">—</span></div>
+        </div>
+        <div class="member">
+          <div class="mn">Nick Tianyi Fu</div>
+          <div class="mr">Model training &amp; webapp</div>
+          <div class="mg"><a href="https://github.com/nickfu26">github.com/nickfu26</a></div>
+        </div>
+        <div class="member">
+          <div class="mn">Stephane Gogbe</div>
+          <div class="mr">Feature engineering &amp; modeling</div>
+          <div class="mg"><span class="none">—</span></div>
+        </div>
+        <div class="member">
+          <div class="mn">Brendan Markey</div>
+          <div class="mr">Evaluation &amp; interpretation</div>
+          <div class="mg"><span class="none">—</span></div>
+        </div>
+      </div>
+      <p class="small">Roles are indicative and for the team to confirm.</p>
+    </section>
+
+    <section class="block">
+      <div class="sec-kicker">Roadmap</div>
+      <h2>What's next</h2>
+      <p>This is tournament one. The framework generalizes — same feature engineering, same evaluation, same "predict before, evaluate after" shape — to any international tournament with a group-and-knockout format.</p>
+      <p>On deck: Copa América 2027, UEFA Euro 2028, AFCON 2027, AFC Asian Cup 2027. Each gets the same treatment — a model trained on a snapshot before kickoff, predictions locked, results evaluated after, honestly. Whether the site keeps being maintained past graduation depends on whether any of us keeps caring; either way, the code and the method are here for anyone who wants to fork them.</p>
+      <div class="provenance">
+        <b>Data</b><br>
+        Historical results — Kaggle · <a href="https://www.kaggle.com/datasets/martj42/international-football-results-from-1872-to-2017" style="color:var(--gold)">martj42/international-football-results</a><br>
+        WC26 match-level stats — Kaggle · <a href="https://www.kaggle.com/datasets/swaptr/fifa-wc-2026-matches" style="color:var(--gold)">swaptr/fifa-wc-2026-matches</a><br>
+        Model training — see <a href="../methodology/" style="color:var(--gold)">/methodology</a> or the training notebook in the repo
+      </div>
+    </section>
+
+  </article>
+
+  <footer>
+    <div>Ninety Minutes · A tournament-forecast platform · Built for BMSO603 Data Mining &amp; Predictive Analytics</div>
+    <div><a href="../">← Back to the forecast</a> · <a href="../methodology/">Methodology</a> · <a href="../semifinalists/">Semifinalists</a> · <a href="../surprises/">Surprises</a></div>
+  </footer>
+</div>
+</body>
+</html>
