@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ninety Minutes — 2026 FIFA World Cup Predictions</title>
+<meta name="description" content="A 2026 FIFA World Cup forecast frozen on 11 June 2026, before the first match — then scored against what actually happened." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #EDF0EE;
+    --paper-2: #E4E9E6;
+    --ink: #0A1128;
+    --ink-soft: #3F4A63;
+    --gold: #B08430;
+    --gold-soft: #D4A24C;
+    --brick: #9B3E38;
+    --line: #C7CFC9;
+    --serif: 'Fraunces', 'Georgia', serif;
+    --mono: 'IBM Plex Mono', 'Menlo', monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; }
+  a { color: var(--ink); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 40px 32px; }
+
+  /* Masthead */
+  .masthead { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 32px; gap: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand-mark { font-family: var(--serif); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variation-settings: 'opsz' 96, 'SOFT' 30; }
+  .brand-mark em { color: var(--gold); font-style: italic; font-weight: 400; }
+  .brand-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+  .brand-roadmap { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); text-align: right; }
+  .brand-roadmap strong { color: var(--ink); letter-spacing: 0.15em; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+  .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+  h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(36px, 5vw, 60px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 12px 0; font-variation-settings: 'opsz' 96, 'SOFT' 20; }
+  h1 em { font-style: italic; font-weight: 400; color: var(--gold); font-variation-settings: 'opsz' 96, 'SOFT' 40; }
+  .subtitle { font-family: var(--sans); font-size: 17px; color: var(--ink-soft); max-width: 640px; }
+
+  /* Tabs */
+  nav.tabs { display: flex; gap: 4px; margin-top: 32px; border-bottom: 1px solid var(--line); }
+  nav.tabs button { background: none; border: none; padding: 12px 20px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  nav.tabs button.active { color: var(--ink); border-bottom-color: var(--gold); }
+  nav.tabs button:hover { color: var(--ink); }
+
+  /* Section */
+  section.view { display: none; margin-top: 40px; }
+  section.view.active { display: block; }
+  h2 { font-family: var(--serif); font-weight: 600; font-size: 28px; letter-spacing: -0.01em; margin: 0 0 4px 0; font-variation-settings: 'opsz' 60; }
+  h2 + .lede { color: var(--ink-soft); margin-bottom: 24px; max-width: 700px; }
+
+  /* Metric strip */
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; padding: 20px 24px; background: var(--paper-2); border: 1px solid var(--line); margin-bottom: 32px; }
+  .metric { }
+  .metric-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .metric-value { font-family: var(--serif); font-size: 28px; font-weight: 600; font-variation-settings: 'opsz' 48; letter-spacing: -0.01em; }
+  .metric-value.mono { font-family: var(--mono); font-weight: 500; }
+
+  /* Exit distribution table (signature element) */
+  .exit-table { border-top: 1px solid var(--line); }
+  .exit-row { display: grid; grid-template-columns: 40px 200px 1fr 90px; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .exit-rank { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .exit-team { font-weight: 500; }
+  .exit-team .confed { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); margin-left: 8px; letter-spacing: 0.1em; }
+  .exit-beam { display: flex; height: 22px; border: 1px solid var(--line); overflow: hidden; }
+  .beam-seg { position: relative; }
+  /* Exit ramp: neutral for early exits, gold for deep runs, brick for the trophy.
+     Derived from --paper/--ink/--gold/--brick — no cream, no new hues. */
+  .beam-seg[data-round="group"] { background: #D5DAD6; }
+  .beam-seg[data-round="R32"] { background: #BFC6C0; }
+  .beam-seg[data-round="R16"] { background: #A8B1AA; }
+  .beam-seg[data-round="QF"] { background: #C9A96A; }
+  .beam-seg[data-round="SF"] { background: var(--gold); }
+  .beam-seg[data-round="Final"] { background: #C2645E; }
+  .beam-seg[data-round="Champion"] { background: var(--brick); }
+  .exit-champ { font-family: var(--mono); font-size: 14px; font-weight: 600; text-align: right; color: var(--brick); }
+  .exit-champ .zero { color: var(--ink-soft); font-weight: 400; }
+
+  /* Beam legend */
+  .beam-legend { display: flex; align-items: center; gap: 20px; margin: 24px 0 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.05em; }
+  .beam-legend-swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: middle; border: 1px solid var(--line); }
+
+  /* Predictor */
+  .predictor { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 40px; }
+  .team-picker { }
+  .team-picker label { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 8px; }
+  .team-picker select { width: 100%; padding: 14px 16px; font-family: var(--sans); font-size: 17px; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink); appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230A1128' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+  .versus { text-align: center; font-family: var(--serif); font-style: italic; font-size: 32px; color: var(--gold); padding-bottom: 12px; }
+
+  .pred-result { border: 1px solid var(--line); padding: 32px; background: var(--paper-2); }
+  .pred-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; height: 60px; margin-bottom: 20px; }
+  .pred-bar .seg { background: var(--ink); position: relative; transition: flex 0.3s ease; }
+  .pred-bar .seg[data-type="win"] { background: var(--ink); }
+  .pred-bar .seg[data-type="draw"] { background: #A8B1AA; }
+  .pred-bar .seg[data-type="loss"] { background: var(--brick); }
+  .pred-bar .seg span { position: absolute; bottom: -24px; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+  .pred-labels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin-top: 30px; }
+  .pred-labels div { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+  .pred-labels div:nth-child(2) { text-align: center; }
+  .pred-labels div:nth-child(3) { text-align: right; }
+
+  .pred-context { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .pred-context div { }
+  .pred-context .label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .pred-context .value { font-family: var(--serif); font-size: 22px; font-weight: 600; font-variation-settings: 'opsz' 36; }
+  .pred-context .value.mono { font-family: var(--mono); font-weight: 500; font-size: 20px; }
+
+  /* Fixture table */
+  .fixture-table { width: 100%; border-collapse: collapse; }
+  .fixture-table th { text-align: left; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); padding: 12px 8px; border-bottom: 1px solid var(--line); font-weight: 500; }
+  .fixture-table td { padding: 12px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .fixture-table .prob-cell { font-family: var(--mono); font-size: 13px; }
+  .fixture-table .date-cell { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+  .fixture-table .highlight { color: var(--brick); font-weight: 600; }
+  .fixture-table tr:hover { background: var(--paper-2); }
+  .status-pill { display: inline-block; padding: 2px 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px; }
+  .status-pill.pending { background: var(--paper-2); color: var(--ink-soft); border: 1px solid var(--line); }
+  .status-pill.hit { background: var(--ink); color: var(--paper); }
+  .status-pill.miss { background: var(--brick); color: white; }
+
+  /* Group grid */
+  .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 24px; }
+  .group-card { border: 1px solid var(--line); background: var(--paper-2); padding: 16px 20px; }
+  .group-card h3 { font-family: var(--serif); font-size: 16px; margin: 0 0 12px 0; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
+  .group-card ul { list-style: none; padding: 0; margin: 0; }
+  .group-card li { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .group-card li:last-child { border-bottom: none; }
+  .group-card .team-elo { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .group-card .team-adv { font-family: var(--mono); font-size: 12px; font-weight: 500; }
+
+  /* Result panel */
+  .result { border: 1px solid var(--line); border-left: 3px solid var(--brick); background: var(--paper-2); padding: 28px 32px; margin-bottom: 32px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+  .result-cap { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-soft); }
+  .result-champ { font-family: var(--serif); font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: var(--brick); line-height: 1.05; margin: 6px 0 8px; font-variation-settings: 'opsz' 96, 'SOFT' 20; }
+  .result-score { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); }
+  .result-verdict { font-size: 14px; color: var(--ink-soft); margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); line-height: 1.55; }
+  .result-verdict strong { color: var(--ink); }
+  .podium { align-self: start; }
+  .podium div { display: grid; grid-template-columns: 30px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .podium div:last-child { border-bottom: none; }
+  .podium b { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+  @media (max-width: 640px) { .result { grid-template-columns: 1fr; } }
+
+  /* Footer */
+  footer { margin-top: 80px; padding: 24px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.05em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--ink-soft); text-decoration: underline; text-decoration-thickness: 1px; }
+
+  @media (max-width: 640px) {
+    .container { padding: 24px 20px; }
+    .exit-row { grid-template-columns: 24px 1fr 80px; }
+    .exit-beam { grid-column: 2 / -1; }
+    .predictor { grid-template-columns: 1fr; }
+    .versus { padding: 4px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="masthead">
+    <div class="brand">
+      <div class="brand-mark">Ninety <em>Minutes</em></div>
+      <div class="brand-tag">Tournament forecasts, evaluated</div>
+    </div>
+    <div class="brand-roadmap">
+      <strong>2026 WORLD CUP</strong>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Copa América ’27</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Euro ’28</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">AFCON ’27</span>
+    </div>
+  </div>
+  <header>
+    <div class="eyebrow">The 2026 FIFA World Cup · Post-tournament report</div>
+    <h1>Who lifted <em>the trophy</em>?</h1>
+    <p class="subtitle">
+      A classification model trained on 32,000 international matches (1990–2026), Monte-Carlo simulated 3,000 times through the 48-team tournament. Predictions locked June 11, 2026 — before the first match. Then evaluated against actual results.
+    </p>
+    <nav class="tabs" id="tabs">
+      <button data-view="overview" class="active">Championship path</button>
+      <button data-view="predictor">Head-to-head predictor</button>
+      <button data-view="tracker">Live tracker</button>
+    </nav>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="view active" id="view-overview">
+    <div id="resultPanel"></div>
+
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Model</div><div class="metric-value">Logistic Regression</div></div>
+      <div class="metric"><div class="metric-label">Validation accuracy</div><div class="metric-value mono">61.2%</div></div>
+      <div class="metric"><div class="metric-label">Simulations</div><div class="metric-value mono">3,000</div></div>
+      <div class="metric"><div class="metric-label">Snapshot date</div><div class="metric-value mono">Jun 11, 2026</div></div>
+    </div>
+
+    <h2>How far does each team go?</h2>
+    <p class="lede">Each bar shows the distribution of tournament exits across simulations. Deep gold means the team routinely reaches the semifinals or final. Red means they lift the trophy.</p>
+
+    <div class="beam-legend" id="beamLegend"></div>
+    <div class="exit-table" id="exitTable"></div>
+
+    <h2 style="margin-top:56px">Group stage</h2>
+    <p class="lede">Twelve groups of four. Top two from each group and the eight best third-placed teams advance to the Round of 32. Advancement probability shown per team.</p>
+    <div class="groups-grid" id="groupsGrid"></div>
+  </section>
+
+  <!-- PREDICTOR -->
+  <section class="view" id="view-predictor">
+    <h2>Head-to-head predictor</h2>
+    <p class="lede">Pick any two of the 48 qualified teams. Probabilities computed from the trained model at a neutral venue.</p>
+
+    <div class="predictor">
+      <div class="team-picker">
+        <label>Team A</label>
+        <select id="teamA"></select>
+      </div>
+      <div class="team-picker">
+        <label>Team B</label>
+        <select id="teamB"></select>
+      </div>
+    </div>
+
+    <div class="pred-result">
+      <div class="pred-bar" id="predBar">
+        <div class="seg" data-type="win" style="flex: 33"><span id="probA">33%</span></div>
+        <div class="seg" data-type="draw" style="flex: 33"><span id="probD">33%</span></div>
+        <div class="seg" data-type="loss" style="flex: 34"><span id="probB">34%</span></div>
+      </div>
+      <div class="pred-labels">
+        <div id="labelA">Team A wins</div>
+        <div>Draw</div>
+        <div id="labelB">Team B wins</div>
+      </div>
+
+      <div class="pred-context">
+        <div>
+          <div class="label">Team A Elo</div>
+          <div class="value mono" id="eloA">—</div>
+        </div>
+        <div>
+          <div class="label">Elo differential</div>
+          <div class="value mono" id="eloDiff">—</div>
+        </div>
+        <div>
+          <div class="label">Team B Elo</div>
+          <div class="value mono" id="eloB">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="view" id="view-tracker">
+    <h2>Live tracker</h2>
+    <p class="lede">Predicted result vs actual result, updated as matches complete. A hit is when the model's most likely outcome matches what happened; running accuracy shown top-right.</p>
+
+    <div class="metrics" id="trackerMetrics">
+      <div class="metric"><div class="metric-label">Matches scored</div><div class="metric-value mono" id="tPlayed">0</div></div>
+      <div class="metric"><div class="metric-label">Hits / Attempts</div><div class="metric-value mono" id="tHits">0/0</div></div>
+      <div class="metric"><div class="metric-label">Tournament accuracy</div><div class="metric-value mono" id="tAcc">—</div></div>
+      <div class="metric"><div class="metric-label">Validation accuracy</div><div class="metric-value mono" id="tVal">—</div></div>
+    </div>
+
+    <table class="fixture-table">
+      <thead>
+        <tr><th>Date</th><th>Match</th><th>Home win</th><th>Draw</th><th>Away win</th><th>Predicted</th><th>Actual</th><th>Result</th></tr>
+      </thead>
+      <tbody id="fixtureBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div>Ninety Minutes · A tournament-forecast platform · Built for BMSO603 Data Mining &amp; Predictive Analytics</div>
+    <div>Model: Logistic Regression · Data: Kaggle martj42/international-football-results · Snapshot: Jun 11, 2026</div>
+  </footer>
+</div>
+
+<script>
+let data = null;
+
+async function load() {
+  try {
+    const r = await fetch('data/predictions.json');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    data = await r.json();
+    renderOverview();
+    renderPredictor();
+    renderTracker();
+  } catch (err) {
+    // Without this the page just renders blank — most often because index.html was
+    // opened over file://, where the browser blocks the fetch outright.
+    document.querySelectorAll('section.view').forEach(s => {
+      s.innerHTML = `<div style="padding:60px 0;font-family:var(--mono);font-size:13px;color:var(--brick);line-height:2">
+        Could not load <code>data/predictions.json</code> — ${err.message}<br>
+        If you opened this file directly from disk, the browser blocks the request.<br>
+        Serve it instead: <code>python -m http.server 8000</code> then open <code>http://localhost:8000</code>.
+      </div>`;
+    });
+  }
+}
+
+// TABS
+document.getElementById('tabs').addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  const view = e.target.dataset.view;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
+});
+
+// RESULT PANEL — the tournament is complete; answer the headline's question.
+function renderResult() {
+  const r = data.tournament_result;
+  if (!r) return;
+  const ranked = Object.keys(data.exit_distribution)
+    .sort((a, b) => (data.exit_distribution[b].Champion||0) - (data.exit_distribution[a].Champion||0));
+  const champRank = ranked.indexOf(r.champion) + 1;
+  const runnerRank = ranked.indexOf(r.runner_up) + 1;
+  const cp = p => ((data.exit_distribution[p]?.Champion || 0) * 100).toFixed(1) + '%';
+
+  document.getElementById('resultPanel').innerHTML = `<div class="result">
+    <div>
+      <div class="result-cap">Champion · ${r.final_date || ''}</div>
+      <div class="result-champ">${r.champion}</div>
+      <div class="result-score">${r.final_score}${r.final_scorer ? ' · ' + r.final_scorer : ''}</div>
+      <div class="result-verdict">
+        Before a ball was kicked the model ranked ${r.champion} <strong>#${champRank}</strong>
+        (${cp(r.champion)}) and ${r.runner_up} <strong>#${runnerRank}</strong> (${cp(r.runner_up)}).
+        ${r.model_top_2_correct
+          ? 'Both finalists came from the top two of the pre-tournament board.'
+          : 'The final did not match the top two of the pre-tournament board.'}
+      </div>
+    </div>
+    <div class="podium">
+      <div><b>1st</b><span>${r.champion}</span></div>
+      <div><b>2nd</b><span>${r.runner_up}</span></div>
+      <div><b>3rd</b><span>${r.third_place}</span></div>
+      <div><b>4th</b><span>${r.fourth_place}</span></div>
+    </div>
+  </div>`;
+}
+
+// OVERVIEW
+function renderOverview() {
+  renderResult();
+  // Legend
+  const rounds = data.round_order;
+  const labelMap = {group:'Group stage', R32:'R32', R16:'R16', QF:'Quarterfinal', SF:'Semifinal', Final:'Final', Champion:'Champion'};
+  const legendEl = document.getElementById('beamLegend');
+  legendEl.innerHTML = rounds.map(r => `<div><span class="beam-legend-swatch" style="background:${swatchColor(r)}"></span>${labelMap[r]}</div>`).join('');
+
+  // Sort teams by champion probability desc
+  const teams = Object.keys(data.exit_distribution);
+  teams.sort((a, b) => (data.exit_distribution[b].Champion || 0) - (data.exit_distribution[a].Champion || 0));
+
+  const el = document.getElementById('exitTable');
+  el.innerHTML = teams.map((t, i) => {
+    const dist = data.exit_distribution[t];
+    const beam = rounds.map(r => {
+      const p = dist[r] || 0;
+      if (p < 0.001) return '';
+      return `<div class="beam-seg" data-round="${r}" style="flex:${p}" title="${labelMap[r]}: ${(p*100).toFixed(1)}%"></div>`;
+    }).join('');
+    const champ = dist.Champion || 0;
+    const champStr = champ >= 0.005 ? `${(champ*100).toFixed(1)}%` : `<span class="zero">&lt;0.5%</span>`;
+    return `<div class="exit-row">
+      <div class="exit-rank">${String(i+1).padStart(2,'0')}</div>
+      <div class="exit-team">${t}<span class="confed">${data.confederation[t]}</span></div>
+      <div class="exit-beam">${beam}</div>
+      <div class="exit-champ">${champStr}</div>
+    </div>`;
+  }).join('');
+
+  // Groups
+  const gel = document.getElementById('groupsGrid');
+  gel.innerHTML = Object.entries(data.groups).map(([letter, gTeams]) => {
+    const sorted = [...gTeams].sort((a, b) => advProb(b) - advProb(a));
+    return `<div class="group-card">
+      <h3>Group ${letter}</h3>
+      <ul>
+        ${sorted.map(t => `<li>
+          <span>${t}<div class="team-elo">Elo ${Math.round(data.elo[t])}</div></span>
+          <span class="team-adv">${(advProb(t)*100).toFixed(0)}%</span>
+        </li>`).join('')}
+      </ul>
+    </div>`;
+  }).join('');
+}
+function swatchColor(r) {
+  return {group:'#D5DAD6', R32:'#BFC6C0', R16:'#A8B1AA', QF:'#C9A96A', SF:'#B08430', Final:'#C2645E', Champion:'#9B3E38'}[r];
+}
+
+// advancement_probs only carries the 30 leading contenders, so 18 of the 48 teams
+// would render as 0%. exit_distribution covers all 48 and agrees exactly where both
+// exist (1 - P(exit at group stage) === advancement_probs).
+function advProb(t) {
+  const d = data.exit_distribution[t];
+  return d ? 1 - (d.group || 0) : 0;
+}
+
+// PREDICTOR
+function renderPredictor() {
+  const a = document.getElementById('teamA');
+  const b = document.getElementById('teamB');
+  const teams = [...data.teams].sort();
+  a.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
+  b.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join('');
+  // Default: top two by winner prob
+  const ranked = Object.entries(data.winner_probs).sort((x,y)=>y[1]-x[1]).map(([t])=>t);
+  a.value = ranked[0]; b.value = ranked[1];
+  const update = () => showPrediction(a.value, b.value);
+  a.addEventListener('change', update); b.addEventListener('change', update);
+  update();
+}
+function showPrediction(ta, tb) {
+  const pr = ta === tb ? null : (data.pair_probs[ta] || {})[tb];
+  if (!pr) {
+    // Same team on both sides, or a pair the model has no entry for: blank the
+    // readout rather than leaving the previous matchup's numbers on screen.
+    ['probA','probD','probB'].forEach(id => document.getElementById(id).textContent = '—');
+    document.getElementById('labelA').textContent = ta === tb ? 'Pick two different teams' : 'No matchup data';
+    document.getElementById('labelB').textContent = '';
+    const b = document.getElementById('predBar');
+    [0,1,2].forEach(i => b.children[i].style.flex = 1);
+    ['eloA','eloB','eloDiff'].forEach(id => document.getElementById(id).textContent = '—');
+    return;
+  }
+  const pctA = pr.win * 100, pctD = pr.draw * 100, pctB = pr.loss * 100;
+  document.getElementById('probA').textContent = pctA.toFixed(1) + '%';
+  document.getElementById('probD').textContent = pctD.toFixed(1) + '%';
+  document.getElementById('probB').textContent = pctB.toFixed(1) + '%';
+  document.getElementById('labelA').textContent = `${ta} wins`;
+  document.getElementById('labelB').textContent = `${tb} wins`;
+  const bar = document.getElementById('predBar');
+  bar.children[0].style.flex = pctA;
+  bar.children[1].style.flex = pctD;
+  bar.children[2].style.flex = pctB;
+  document.getElementById('eloA').textContent = Math.round(data.elo[ta]);
+  document.getElementById('eloB').textContent = Math.round(data.elo[tb]);
+  const diff = data.elo[ta] - data.elo[tb];
+  document.getElementById('eloDiff').textContent = (diff > 0 ? '+' : '') + Math.round(diff);
+}
+
+// TRACKER
+function renderTracker() {
+  const fx = data.fixtures.slice().sort((a,b) => a.date.localeCompare(b.date));
+  const body = document.getElementById('fixtureBody');
+  let played = 0, hits = 0;
+  body.innerHTML = fx.map(f => {
+    const pH = f.home_win, pD = f.draw, pA = f.away_win;
+    const pred = pH >= pD && pH >= pA ? 'H' : (pA >= pD ? 'A' : 'D');
+    const predLabel = pred === 'H' ? f.home : (pred === 'A' ? f.away : 'Draw');
+    let actualLabel = '—', status = 'pending', statusText = 'Upcoming';
+    if (f.actual_home_score != null && f.actual_away_score != null) {
+      played++;
+      const actual = f.actual_home_score > f.actual_away_score ? 'H' : (f.actual_home_score < f.actual_away_score ? 'A' : 'D');
+      actualLabel = `${f.actual_home_score}–${f.actual_away_score}`;
+      const hit = actual === pred;
+      if (hit) hits++;
+      status = hit ? 'hit' : 'miss';
+      statusText = hit ? 'Hit' : 'Miss';
+    }
+    const venue = [f.city, f.country].filter(Boolean).join(', ');
+    const tag = [f.round, f.notes].filter(Boolean).join(' · ');
+    return `<tr>
+      <td class="date-cell">${f.date}</td>
+      <td>
+        ${f.home} <span style="color:var(--ink-soft)">vs</span> ${f.away}
+        <div class="team-elo">${venue}${tag ? ' — ' + tag : ''}</div>
+      </td>
+      <td class="prob-cell ${pred==='H' ? 'highlight':''}">${(pH*100).toFixed(0)}%</td>
+      <td class="prob-cell ${pred==='D' ? 'highlight':''}">${(pD*100).toFixed(0)}%</td>
+      <td class="prob-cell ${pred==='A' ? 'highlight':''}">${(pA*100).toFixed(0)}%</td>
+      <td>${predLabel}</td>
+      <td class="prob-cell">${actualLabel}</td>
+      <td><span class="status-pill ${status}">${statusText}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tPlayed').textContent = played;
+  document.getElementById('tHits').textContent = `${hits}/${played}`;
+  document.getElementById('tAcc').textContent = played > 0 ? `${(hits/played*100).toFixed(1)}%` : '—';
+  document.getElementById('tVal').textContent = `${(data.meta.val_accuracy*100).toFixed(1)}%`;
+}
+
+load();
+</script>
+</body>
+</html>
