@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Methodology — Ninety Minutes · 2026 World Cup Forecast</title>
+<meta name="description" content="How the 2026 World Cup forecast was built: a results-only classifier, causal feature engineering, and a 3,000-run Monte Carlo bracket simulation." />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="container method">
+
+  <a class="back-link" href="../">← Back to the 2026 forecast</a>
+
+  <div class="masthead">
+    <div class="brand">
+      <div class="brand-mark">Ninety <em>Minutes</em></div>
+      <div class="brand-tag">Tournament forecasts, evaluated</div>
+    </div>
+    <div class="brand-roadmap">
+      <strong>2026 WORLD CUP</strong>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Copa América ’27</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">Euro ’28</span>
+      <span style="color: var(--line); margin: 0 4px;">·</span>
+      <span style="opacity: 0.5;">AFCON ’27</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="eyebrow">How this was built</div>
+    <h1>The <em>methodology</em> behind the 2026 forecast</h1>
+    <p class="subtitle">A results-only classifier, disciplined feature engineering, and a Monte Carlo bracket simulation. About 700 words, five figures — no math you need to trust on faith.</p>
+  </header>
+
+  <article>
+
+    <!-- 1 -->
+    <section class="block">
+      <div class="sec-kicker">01 · The data</div>
+      <h2>Where the data comes from</h2>
+      <div class="two-col">
+        <div>
+          <p>The model learns from the <a class="inline" href="https://www.kaggle.com/datasets/martj42/international-football-results-from-1872-to-2017">martj42 international-results dataset</a>, filtered to matches on or after 1 January 1990. The cutoff is deliberate: the modern era of continental qualification is a different sport from the 1950s friendly circuit, and folding it in adds more noise than signal.</p>
+          <p>The snapshot is <strong>11 June 2026</strong> — the eve of the opening match. Every feature was computable that morning; no 2026 result touches the training set. That is the "predict, then check" discipline the project rests on.</p>
+        </div>
+        <div class="stat-callout">
+          <div class="row"><span class="v">32,281</span><span class="k">matches</span></div>
+          <div class="row"><span class="v">48</span><span class="k">teams</span></div>
+          <div class="row"><span class="v">6</span><span class="k">confederations</span></div>
+          <div class="row"><span class="v">9 + 1</span><span class="k">features</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="block">
+      <div class="sec-kicker">02 · The features</div>
+      <h2>Nine predictors, plus one that didn't earn its keep</h2>
+      <p>Every feature is <strong>causal</strong> — it reads pre-match state only, never the outcome it is trying to predict. Rolling windows carry a <span style="font-family:var(--mono);font-size:0.9em">.shift(1)</span> so the current match is excluded; a team's Elo is read <em>before</em> the whistle and updated only <em>after</em>.</p>
+      <p>The nine that matter: <strong>Elo differential</strong> (FIFA-style K-factor with a goal-margin multiplier), <strong>rolling last-10 form</strong> (win rate, goals for, goals against), <strong>head-to-head history</strong>, <strong>tournament tier</strong>, <strong>venue</strong>, <strong>confederation</strong>, <strong>era</strong>, and <strong>days since last match</strong>. The tenth — a k-means clustering of teams by career goals-for and goals-against — is the honest anticlimax: the ablation puts it at roughly 0.2 points of accuracy. We kept it in the table as evidence and would cut it from a v2. Considered, tested, rejected.</p>
+    </section>
+
+    <!-- 3 -->
+    <section class="block">
+      <div class="sec-kicker">03 · The split</div>
+      <h2>Why temporal, not k-fold</h2>
+      <p>Training runs on 1990–2022 (~28,700 matches); validation on 2023 through 10 June 2026 (~3,600 matches); the test set is the 104 World Cup matches. <span style="font-family:var(--mono);font-size:0.9em">GridSearchCV</span> uses a <span style="font-family:var(--mono);font-size:0.9em">PredefinedSplit</span> that treats the validation window as one fold.</p>
+      <p>Random k-fold would be a mistake here. The rolling-form features read past results, so under a shuffled split a training row's history window can reach into matches that happened chronologically <em>after</em> it — leakage, even with the current label honestly held out. A temporal split makes that impossible by construction.</p>
+      <div class="timeline">
+        <div class="train"><span class="lab">Train</span>1990 – 2022 · ~28,700</div>
+        <div class="val"><span class="lab">Validate</span>2023 – Jun 2026 · ~3,600</div>
+        <div class="test"><span class="lab">Test</span>WC · 104</div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="block">
+      <div class="sec-kicker">04 · Model selection</div>
+      <h2>Five classifiers, one winner</h2>
+      <p>Five models were fit with baseline hyperparameters: Logistic Regression, a Decision Tree (<span style="font-family:var(--mono);font-size:0.9em">max_depth=6</span>), a 400-tree Random Forest, Gradient Boosting, and a small 64→32 neural network. Naïve Bayes was excluded on principle — its independence assumption is badly violated by the correlated Elo and form features.</p>
+      <p>On the validation window, <strong>Logistic Regression won</strong> on both accuracy (<strong>61.2%</strong>) and log-loss (<strong>0.856</strong>). The ensembles came close but never beat the linear baseline; the neural net's higher macro-F1 came from predicting more draws, not from better calls. The reading: once Elo captures team strength, most of what's left is linear, and there isn't enough non-linear structure for trees to exploit.</p>
+    </section>
+
+    <!-- 5 -->
+    <section class="block">
+      <div class="sec-kicker">05 · The ablation</div>
+      <h2>What each feature is worth</h2>
+      <p>Retraining on restricted feature groups shows where the predictive power actually lives — and it lives almost entirely in one place.</p>
+      <table class="data-table">
+        <caption>Validation accuracy by feature group. From the notebook's ablation; Elo alone recovers nearly the full model.</caption>
+        <thead><tr><th>Feature set</th><th>LogReg</th><th>Random Forest</th></tr></thead>
+        <tbody>
+          <tr><td>Elo only</td><td>0.599</td><td>0.575</td></tr>
+          <tr><td>Form only</td><td>0.543</td><td>0.529</td></tr>
+          <tr><td>No cluster</td><td>0.609</td><td>0.604</td></tr>
+          <tr><td>No venue</td><td>0.607</td><td>0.602</td></tr>
+          <tr class="best"><td>Full model</td><td>0.612</td><td>0.606</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Elo alone reaches ~60% — almost the whole model. Form without Elo collapses to 54%, barely above the always-pick-home baseline of 48.6%. Dropping the k-means cluster costs 0.2 points, inside the noise. The lesson of the project in one line: in international football, a well-built team rating is the feature; everything else is refinement at the margin.</p>
+    </section>
+
+    <!-- 6 -->
+    <section class="block">
+      <div class="sec-kicker">06 · The simulation</div>
+      <h2>Three thousand tournaments</h2>
+      <p>The classifier gives three probabilities per match — home, draw, away. To turn that into a title race, we run the whole bracket 3,000 times. Each pass samples an outcome for all 72 group games, draws a scoreline from a Poisson process conditional on it, ranks groups on points then goal difference then goals for, advances the top two plus the eight best third-placed teams, and plays out the knockouts — where draws resolve on an Elo-weighted coin-flip.</p>
+      <p class="small">One simplification worth naming: knockout pairings are reshuffled each round rather than following FIFA's fixed bracket. The champion distribution is robust to it — the strongest teams advance at high rates whichever side they land on.</p>
+      <div class="champ-chart">
+        <div class="champ-row lead"><span class="team">Spain</span><span class="track"><i style="width:100%"></i></span><span class="pctv">23.0%</span></div>
+        <div class="champ-row lead"><span class="team">Argentina</span><span class="track"><i style="width:89.3%"></i></span><span class="pctv">20.5%</span></div>
+        <div class="champ-row"><span class="team">Brazil</span><span class="track"><i style="width:35.1%"></i></span><span class="pctv">8.1%</span></div>
+        <div class="champ-row"><span class="team">England</span><span class="track"><i style="width:34.8%"></i></span><span class="pctv">8.0%</span></div>
+        <div class="champ-row"><span class="team">France</span><span class="track"><i style="width:31.3%"></i></span><span class="pctv">7.2%</span></div>
+        <div class="champ-row"><span class="team">Colombia</span><span class="track"><i style="width:27.4%"></i></span><span class="pctv">6.3%</span></div>
+        <div class="champ-row"><span class="team">Ecuador</span><span class="track"><i style="width:21.4%"></i></span><span class="pctv">4.9%</span></div>
+        <div class="champ-row"><span class="team">Portugal</span><span class="track"><i style="width:14.3%"></i></span><span class="pctv">3.3%</span></div>
+        <div class="champ-row"><span class="team">Netherlands</span><span class="track"><i style="width:13.9%"></i></span><span class="pctv">3.2%</span></div>
+        <div class="champ-row"><span class="team">Germany</span><span class="track"><i style="width:11.0%"></i></span><span class="pctv">2.5%</span></div>
+        <div class="champ-row"><span class="team">Uruguay</span><span class="track"><i style="width:9.9%"></i></span><span class="pctv">2.3%</span></div>
+        <div class="champ-row"><span class="team">Belgium</span><span class="track"><i style="width:8.7%"></i></span><span class="pctv">2.0%</span></div>
+      </div>
+      <p class="small" style="margin-top:8px">Pre-tournament championship probability, top 12 of 48, from 3,000 Monte Carlo runs.</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="block">
+      <div class="sec-kicker">07 · The audit</div>
+      <h2>How it actually did</h2>
+      <p>Scored against all <strong>104</strong> played World Cup matches, the model hit <strong>66.3%</strong> — up from its 61.2% validation baseline. Log-loss improved to 0.835, macro-F1 to 0.502. The shape is the story: 61% in the group stage, 69% in the Round of 32, 75% in the Round of 16, and a clean sweep — <strong>8 of 8</strong> — from the quarter-finals through the final. Spain over France, Argentina over England, England for third, Spain for the title. Every one right.</p>
+      <p class="small">That shape is the model's inductive bias showing through: Elo drives its calls, and the deeper rounds are exactly where the highest-Elo teams concentrate. Knockouts are its comfort zone.</p>
+      <figure class="fig">
+        <img src="assets/round_accuracy.png" alt="Bar chart of model accuracy by tournament round, rising from 61% in the group stage to 100% from the quarter-finals onward." />
+        <figcaption>Accuracy by round. Dashed line: the 61.2% validation baseline. Dotted line: the 48.6% always-pick-home baseline.</figcaption>
+      </figure>
+      <div class="scope-note">
+        <p><strong>Two numbers, one honest note.</strong> This page reports <strong>66.3% (69/104)</strong> — the notebook's audit across every World Cup match, knockouts included. The site's <a class="inline" href="../">live tracker</a> shows <strong>63.0% (46/73)</strong> because the shipped data bundle carries only the 72 group games plus the final, not the knockout results. Same model, two different scorecards: the fuller 104-match set here, the leaner shipped set there. Neither is inflated — they just count different matches.</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="block">
+      <div class="sec-kicker">08 · The limits</div>
+      <h2>What the model got wrong</h2>
+      <p>Across 104 matches the model predicted <strong>zero draws</strong>. There were <strong>24</strong>. Every high-confidence miss was a draw called as a decisive result — three-class football has no clean feature signature for the draw, a limitation the whole literature runs into.</p>
+      <p>Two more, named plainly. Host advantage isn't modelled — World Cup matches are labelled neutral by convention, so the three co-hosts get no lift. And in-match signal (xG, possession, shot quality) isn't in a results-only dataset. Those are the known ceiling. A v2 would calibrate the draw problem (isotonic or Platt), fold in StatsBomb xG, and try a Poisson goals model.</p>
+      <figure class="fig">
+        <img src="assets/confusion_wc26.png" alt="Confusion matrix for Logistic Regression over 104 World Cup matches; the predicted-draw column is entirely zero." />
+        <figcaption>Confusion matrix, all 104 matches. The entire "predicted draw" column is zero — 24 actual draws, none called.</figcaption>
+      </figure>
+    </section>
+
+  </article>
+
+  <footer>
+    <div>Ninety Minutes · A tournament-forecast platform · Built for BMSO603 Data Mining &amp; Predictive Analytics</div>
+    <div><a href="../">← Back to the forecast</a> · Model: Logistic Regression · Snapshot: Jun 11, 2026</div>
+  </footer>
+</div>
+</body>
+</html>
