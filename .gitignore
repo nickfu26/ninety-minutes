@@ -1,0 +1,19 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor scratch
+*.swp
+*.swo
+*.bak
+*~
+.vscode/
+.idea/
+
+# Dependencies (none at runtime — the site is zero-build)
+node_modules/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+__pycache__/
