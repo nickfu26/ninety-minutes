@@ -222,3 +222,68 @@ figure.fig figcaption { font-family: var(--mono); font-size: 11px; line-height: 
   .timeline { grid-template-columns: 1fr; }
   .champ-row { grid-template-columns: 90px 1fr 46px; }
 }
+
+/* ============================================================
+   MULTI-PAGE NAV + SEMIFINALISTS / SURPRISES / ABOUT
+   ============================================================ */
+.brand { flex-wrap: wrap; }
+.brand-nav { flex-basis: 100%; display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
+.brand-nav a { border-bottom: 1px solid transparent; }
+.brand-nav a:hover { border-bottom-color: var(--gold); }
+
+/* Team profile card (semifinalists) */
+.team-block { display: grid; grid-template-columns: 1fr 300px; gap: 32px; align-items: start; }
+.profile-card { border: 1px solid var(--line); border-left: 4px solid var(--accent, var(--gold)); background: var(--paper-2); padding: 20px 22px; }
+.profile-card .team-name { font-family: var(--serif); font-size: 22px; font-weight: 600; margin: 0 0 2px; font-variation-settings: 'opsz' 40; }
+.profile-card .finish { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.profile-card .srow { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.profile-card .srow:last-of-type { border-bottom: none; }
+.profile-card .sk { font-size: 12.5px; color: var(--ink-soft); }
+.profile-card .sv { font-family: var(--mono); font-size: 13.5px; font-weight: 500; }
+.profile-card .sv .hi { color: var(--brick); font-size: 10px; margin-left: 4px; }
+.profile-card .style-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--gold-soft); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* Expectation cards (surprises) */
+.exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 18px 0 6px; }
+.exp-card { border: 1px solid var(--line); background: var(--paper-2); padding: 18px 20px; box-shadow: 0 1px 3px rgba(10,17,40,0.05); }
+.exp-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.exp-card .en { font-family: var(--serif); font-size: 20px; font-weight: 600; font-variation-settings: 'opsz' 36; }
+.exp-card .fin { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--gold); text-align: right; white-space: nowrap; }
+.exp-card .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.exp-card .lbl { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+.exp-card .val { font-family: var(--mono); font-size: 14px; }
+.exp-card .note { font-size: 11.5px; color: var(--ink-soft); margin: 12px 0 0; font-style: italic; }
+
+/* Upsets table */
+.upset-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+.upset-table th { text-align: left; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); background: var(--paper-2); padding: 10px 12px; border-bottom: 1px solid var(--ink); font-weight: 500; }
+.upset-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.upset-table td.sc, .upset-table th.sc { text-align: right; font-family: var(--mono); }
+.upset-table td.exp { font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+.upset-table td.act { font-family: var(--mono); font-size: 12.5px; color: var(--brick); font-weight: 600; }
+
+/* Big draw callout */
+.draw-split { display: grid; grid-template-columns: 1fr 220px; gap: 32px; align-items: start; }
+.draw-callout { border: 1px solid var(--line); background: var(--paper-2); padding: 22px; text-align: center; }
+.draw-callout .big { font-family: var(--serif); font-size: 52px; font-weight: 800; color: var(--brick); line-height: 1; font-variation-settings: 'opsz' 96; }
+.draw-callout .lab { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin: 4px 0 20px; }
+.draw-callout .lab:last-child { margin-bottom: 0; }
+
+/* Team member grid (about) */
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 20px 0 6px; }
+.member { background: var(--paper-2); padding: 18px 20px; }
+.member .mn { font-family: var(--serif); font-size: 18px; font-weight: 600; font-variation-settings: 'opsz' 32; }
+.member .mr { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 3px; letter-spacing: 0.03em; }
+.member .mg { font-family: var(--mono); font-size: 11px; margin-top: 8px; }
+.member .mg a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--line); }
+.member .mg .none { color: var(--line); }
+
+/* Provenance / data-credit note */
+.provenance { font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--ink-soft); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; letter-spacing: 0.02em; }
+.provenance b { color: var(--ink); font-weight: 500; letter-spacing: 0.08em; }
+
+@media (max-width: 640px) {
+  .team-block { grid-template-columns: 1fr; }
+  .draw-split { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
