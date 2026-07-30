@@ -144,6 +144,8 @@ Two caveats worth knowing before you compare output against the committed bundle
 
 Don't try to regenerate from the site — it ships no model.
 
+**Note on data source lag.** The primary results CSV (`martj42/international-football-results`) updates on the maintainer's own cadence and can lag actual match results by days or weeks. The notebook's Section 12 handles this defensively — if `matches.csv` doesn't yet contain a `Final` round row, it manually appends the Spain 1–0 Argentina record before evaluation. This is intentional; don't remove the fallback even if the CSV eventually updates.
+
 ### 4. Add a future tournament (Copa América, Euro, etc.)
 Preferred structure:
 - New route per tournament — either subdirectories (`/copa-america-2027/index.html` + `/copa-america-2027/data/predictions.json`) or subdomains.
@@ -153,6 +155,16 @@ Preferred structure:
 
 ### 5. Add a "How the model works" page
 There isn't one yet. Would sit at `/methodology/` and link from the footer. Should adapt from the project writeup — keep it under ~800 words, with the same visual palette. Do not paste sections of the writeup verbatim — rewrite for a web audience.
+
+## Where the visual explanations live
+
+For any concept that has both code and a polished explanation:
+
+- **What is Elo** — Slide 6 of the presentation deck (three-column primer: concept, mechanics, relevance). If you're rewriting the notebook or README's Elo explanation, adapt from the deck rather than reinventing.
+- **Modeling assumptions** — Slide 9 of the deck. Same eight assumptions listed as bullets on both the slide and in the notebook's Section 6.5.
+- **Feature selection philosophy** — Slide 12 of the deck. Explains why we chose group-level ablation over automated selection.
+
+The deck lives in the team's Google Drive folder, not this repo (see the "What NOT to do" section). If you need a copy, request from Nick.
 
 ## What NOT to change without discussion
 
