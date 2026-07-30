@@ -14,7 +14,13 @@ The 2026 model correctly identified both finalists as its top-2 champion picks, 
 
 ## The model in one paragraph
 
-The forecast is produced by a Logistic Regression classifier trained on ~32,000 international matches from 1990 through June 2026. Nine engineered features feed the model, but one dominates: **Elo rating differential**, a running rating system where every team's number goes up when they win and down when they lose (scaled by opponent strength, goal margin, and tournament importance). Elo alone accounts for roughly 30% of the model's decisions, and rises to 70% in Gradient Boosting variants. The remaining eight features (rolling form, head-to-head history, venue, confederation, and others) add refinement at the margins. Training uses a **temporal split** — 1990–2022 for training, 2023 through June 10, 2026 for validation, the actual tournament as the held-out test set. This ordering matters because rolling features read historical windows; a random k-fold split would leak future match results into training-set history. Tournament predictions come from **3,000 Monte Carlo simulations** of the 48-team bracket. Post-tournament results: 66.3% overall accuracy against a 61.2% validation baseline, perfect 8-of-8 on the knockout matches from the quarterfinals onward.
+Every four years, the football media publishes waves of pre-tournament World Cup predictions. Almost none of them come back after the tournament to check their work. Ninety Minutes is the audit — model locked before the tournament, evaluated against actual results, honestly.
+
+The model is Logistic Regression trained on ~32,000 international matches from 1990 through June 2026. Its central feature is **Elo**, a rating system where every team has a numerical score that goes up on wins and down on losses, weighted by opponent strength, goal margin, and tournament stakes. Elo compounds over decades and carries about 30% of the model's decision-making weight. Nine other engineered features add context around it.
+
+We split the data temporally (not by random cross-validation) so no future match leaks into a training match's history. The winning model called Spain and Argentina as the top-2 champion picks pre-tournament — and Spain beat Argentina 1–0 in extra time in the actual final. Across all 104 played tournament matches, the model hit 66.3% accuracy versus a 61.2% validation baseline.
+
+The **[Methodology page](methodology/)** has the full details.
 
 ## Three views on the site
 

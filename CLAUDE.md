@@ -144,7 +144,7 @@ Two caveats worth knowing before you compare output against the committed bundle
 
 Don't try to regenerate from the site — it ships no model.
 
-**Note on data source lag.** The primary results CSV (`martj42/international-football-results`) updates on the maintainer's own cadence and can lag actual match results by days or weeks. The notebook's Section 12 handles this defensively — if `matches.csv` doesn't yet contain a `Final` round row, it manually appends the Spain 1–0 Argentina record before evaluation. This is intentional; don't remove the fallback even if the CSV eventually updates.
+**A note on data source lag.** The `martj42/international-football-results` dataset is maintained by Mart Jürisoo on his own cadence. As of this writing, updates can lag actual results by up to two weeks. The notebook's Section 12 accounts for this: if the Spain 1–0 Argentina final isn't yet in the CSV when the notebook runs, a manual fallback row is appended so downstream analysis stays complete. This is deliberate defensive code, not a bug. If you re-run the notebook after the CSV has updated, the fallback becomes a no-op.
 
 ### 4. Add a future tournament (Copa América, Euro, etc.)
 Preferred structure:
@@ -156,16 +156,6 @@ Preferred structure:
 ### 5. Add a "How the model works" page
 There isn't one yet. Would sit at `/methodology/` and link from the footer. Should adapt from the project writeup — keep it under ~800 words, with the same visual palette. Do not paste sections of the writeup verbatim — rewrite for a web audience.
 
-## Where the visual explanations live
-
-For any concept that has both code and a polished explanation:
-
-- **What is Elo** — Slide 6 of the presentation deck (three-column primer: concept, mechanics, relevance). If you're rewriting the notebook or README's Elo explanation, adapt from the deck rather than reinventing.
-- **Modeling assumptions** — Slide 9 of the deck. Same eight assumptions listed as bullets on both the slide and in the notebook's Section 6.5.
-- **Feature selection philosophy** — Slide 12 of the deck. Explains why we chose group-level ablation over automated selection.
-
-The deck lives in the team's Google Drive folder, not this repo (see the "What NOT to do" section). If you need a copy, request from Nick.
-
 ## What NOT to change without discussion
 
 - **Don't add analytics/tracking scripts.** Static site, no cookies, no reason to add friction.
@@ -173,6 +163,16 @@ The deck lives in the team's Google Drive folder, not this repo (see the "What N
 - **Don't add browser storage** (localStorage, sessionStorage, IndexedDB). Site is stateless by design.
 - **Don't retrain the model from the site's context.** The June 11, 2026 snapshot is a fixed methodological anchor — retraining after the tournament breaks the "predict then evaluate" framing that makes the project distinctive.
 - **Don't reformat `predictions.json` for readability.** It's stored minified on purpose (230 KB). Prettifying it inflates it several times over.
+
+## Where the visual explanations live
+
+Some concepts in this repo are explained more fully in the accompanying presentation deck than in the notebook or the site. If you're extending this project or building a similar one, worth knowing about:
+
+- **Elo primer** — Slide 6 of the deck has a clean three-column explanation of Elo: what it is, how it updates, and why it dominates our model. Adapted into the notebook's "Concept aside — What is Elo?" markdown cell.
+- **Assumptions** — Slide 9 lists the eight modeling and data assumptions. Adapted into the notebook's "Modeling assumptions" markdown cell.
+- **Feature selection approach** — Slide 12 explains why we didn't use automated selection. Adapted into the notebook's "Feature selection approach" markdown cell.
+
+The deck itself is not in this repo (it's a `.pptx` and doesn't render on GitHub). If you need it for reference, ask the project team.
 
 ## Attribution
 
