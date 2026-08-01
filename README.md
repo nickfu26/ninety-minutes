@@ -18,7 +18,7 @@ Every four years, the football media publishes waves of pre-tournament World Cup
 
 The model is Logistic Regression trained on ~32,000 international matches from 1990 through June 2026. Its central feature is **Elo**, a rating system where every team has a numerical score that goes up on wins and down on losses, weighted by opponent strength, goal margin, and tournament stakes. Elo compounds over decades and carries about 30% of the model's decision-making weight. Nine other engineered features add context around it.
 
-We split the data temporally (not by random cross-validation) so no future match leaks into a training match's history. The winning model called Spain and Argentina as the top-2 champion picks pre-tournament — and Spain beat Argentina 1–0 in extra time in the actual final. Across all 104 played tournament matches, the model hit 66.3% accuracy versus a 61.2% validation baseline.
+We split the data temporally (not by random cross-validation) so no future match leaks into a training match's history. The winning model called Spain and Argentina as the top-2 champion picks pre-tournament — and Spain beat Argentina 1–0 in extra time in the actual final. Across all 104 played tournament matches, the model hit 67.3% accuracy versus a 61.2% validation baseline.
 
 The **[Methodology page](methodology/)** has the full details.
 
