@@ -57,9 +57,11 @@ Then in the GitHub UI:
 ### Sanity check after deploy
 
 Open the live URL and click through all three tabs. Verify:
-- **Championship path** shows all 48 teams as horizontal beams; Spain and Argentina should be at the top with the deepest brick-red segments
-- **Head-to-head predictor** — pick Spain vs Argentina, should show ~37.7% / 26.7% / 35.6%
-- **Live tracker** — should show 73 fixtures (72 group + 1 final), with actual scores populated and a running hit rate
+- **Championship path** shows all 48 teams as horizontal beams, sorted by champion probability descending
+- **Head-to-head predictor** — pick any two sides and confirm the three probabilities render and sum to ~100%
+- **Live tracker** — should show 104 fixtures (72 group + 32 knockout), with actual scores populated and a running hit rate
+
+Don't hardcode expected percentages here. They come from `data/predictions.json` and move whenever the notebook is re-run.
 
 ## Codebase overview (for edits)
 
@@ -139,7 +141,8 @@ Create a `CNAME` file at the repo root containing just the domain (no `https://`
 
 Two caveats worth knowing before you compare output against the committed bundle:
 
-- **The Monte Carlo block is not seeded.** `SEED = 457` drives `random_state=` for model training, so `pair_probs`, `fixtures`, and `elo` reproduce exactly. But the Section 11 simulation calls `np.random.choice` / `poisson` / `shuffle` without seeding, so `winner_probs`, `advancement_probs`, and `exit_distribution` drift by roughly ±1pp per run. Add `np.random.seed(SEED)` at the top of that cell if you want byte-identical output.
+- **The Monte Carlo block is now seeded.** `SEED = 457` drives `random_state=` for model training, and the Section 11 simulation calls `np.random.seed(SEED)` before simulating. The whole bundle reproduces byte-identically on the same input CSVs. This was added because the top of the championship table is packed within roughly a percentage point, so the unseeded ±1pp drift was enough to reorder the leaders between runs — and the leaders are the headline.
+- **The best model is selected by validation log-loss, and that comparison is not clean.** Section 7.1's `GridSearchCV` leaves `refit=True`, so the tuned RandomForest and GradientBoosting pipelines are refit on train **and** validation before Section 8 scores them on validation. RF's reported validation figures are in-sample and inflated; on the unseen 2026 matches it falls below the linear baseline. This currently selects RandomForest as `BEST_NAME` and therefore drives the entire published forecast. It is documented in §7.1 and §8.2 rather than fixed, by decision — the fix is `refit=False` plus a refit on `X_train` alone.
 - **Group letters follow discovery order.** `groups` is built by connected-component search, so `chr(65 + i)` may not match FIFA's official A–L labels. The team groupings are right; only the letter attached to each may move.
 
 Don't try to regenerate from the site — it ships no model.
