@@ -183,6 +183,7 @@
 /* Figures */
 figure.fig { margin: 20px 0 6px; border: 1px solid var(--line); background: var(--paper-2); padding: 16px; }
 figure.fig img { display: block; width: 100%; height: auto; }
+figure.fig svg.chart { display: block; width: 100%; height: auto; }
 figure.fig figcaption { font-family: var(--mono); font-size: 11px; line-height: 1.5; color: var(--ink-soft); margin-top: 12px; letter-spacing: 0.02em; }
 
 /* Data table (ablation, model comparison) */
