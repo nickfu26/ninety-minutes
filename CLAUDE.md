@@ -149,6 +149,8 @@ Four caveats worth knowing before you compare output against the committed bundl
 
 Don't try to regenerate from the site — it ships no model.
 
+**The notebook now ships with its outputs.** Through the v12 cycle outputs were stripped (`f945626`); as of the v13 run they are committed, so the notebook renders on GitHub showing the real forecast rather than empty cells. Two rules follow. First, **the outputs and `data/predictions.json` must always describe the same run** — the export cell prints `fixtures: 72 group + 32 knockout = 104` and the championship table, and those are the fastest way to confirm a bundle and a notebook agree. Re-running one without re-committing the other silently breaks that. Second, **save with nbformat's own writer** (`indent=1`, `sort_keys=True`, `ensure_ascii=False`) and **strip Colab's `metadata.executionInfo`** before committing. A minified notebook diffs as a single 800 KB line, and `executionInfo` embeds the executing Google account's display name and numeric user id in all 42 code cells — this is a public repo.
+
 **A note on data source lag.** The `martj42/international-football-results` dataset is maintained by Mart Jürisoo on his own cadence. As of this writing, updates can lag actual results by up to two weeks. The notebook's Section 12 accounts for this: if the Spain 1–0 Argentina final isn't yet in the CSV when the notebook runs, a manual fallback row is appended so downstream analysis stays complete. This is deliberate defensive code, not a bug. If you re-run the notebook after the CSV has updated, the fallback becomes a no-op.
 
 ### 4. Add a future tournament (Copa América, Euro, etc.)
