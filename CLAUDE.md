@@ -171,6 +171,39 @@ There isn't one yet. Would sit at `/methodology/` and link from the footer. Shou
 - **Don't retrain the model from the site's context.** The June 11, 2026 snapshot is a fixed methodological anchor — retraining after the tournament breaks the "predict then evaluate" framing that makes the project distinctive.
 - **Don't reformat `predictions.json` for readability.** It's stored minified on purpose (230 KB). Prettifying it inflates it several times over.
 
+## Removed artifacts — do not regenerate
+
+Several files lived at the repo root during development and were deleted once they
+went stale. **None of them was ever tracked by git**, so the history has no record of
+them — `git log -- <name>` returns nothing, which is exactly why they're written down
+here. If you find one of these names in an old screenshot, a Colab folder, a Drive
+copy, or an archived branch, this is the answer:
+
+- **`wc26_champion_probs.csv`** — a championship-probability table exported by a
+  pre-merge version of the notebook. Superseded by `winner_probs` and
+  `exit_distribution` inside `data/predictions.json`. No surviving cell writes it.
+- **`wc26_model_comparison.csv`** — the model-comparison scorecard from the same
+  pre-merge notebook, and the source of the §07 audit figures (`66.3% / 0.835 /
+  0.502 / 61% group`) that the methodology page carried for weeks. **Those numbers are
+  wrong against the shipped bundle** — the truth is 67.3% (70/104), log-loss 0.825,
+  Brier 0.510, 62.5% group. If you see the old set anywhere, it traces back to this
+  file. Superseded by Section 12b, which recomputes them from the bundle.
+- **A root-level `predictions.json`** (~4.5 KB) — *not* a copy of the shipped bundle.
+  It used a bespoke summary schema and would blank the site if copied into `data/`.
+  A later `predictions_v13.json` at the root was the same trap. The shipped bundle is
+  ~230 KB and lives only at `data/predictions.json`.
+- **Root-level chart PNGs** (`round_accuracy`, `wc26_confusion`, `discipline_chart`,
+  `possession_vs_goals`, `semifinalist_profiles`, `expectations_vs_reality`) — working
+  copies that drifted from the deployed `*/assets/` versions. `round_accuracy.png` was
+  the stale 61% chart whose deployed counterpart is now an inline SVG in
+  `methodology/index.html`; `discipline_chart.png` was never referenced by any page.
+  The site's images live under `methodology/assets/`, `semifinalists/assets/` and
+  `surprises/assets/` — nowhere else.
+
+The invariant these all point at: **`data/predictions.json` is the only data bundle in
+the tree, and `notebooks/wc26_prediction_model.ipynb` the only notebook of record.**
+A second copy of either is a drift bug waiting to happen, not a backup.
+
 ## Where the visual explanations live
 
 Some concepts in this repo are explained more fully in the accompanying presentation deck than in the notebook or the site. If you're extending this project or building a similar one, worth knowing about:
